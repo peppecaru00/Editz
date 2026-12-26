@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(editz C)
+file(GLOB RNNOISE rnnoise/src/*.c)
+add_library(editz SHARED jni.c rnnoise/YouRecDenoiser.c ${RNNOISE})
+target_include_directories(editz PRIVATE rnnoise rnnoise/include rnnoise/src)
+target_compile_options(editz PRIVATE -O3 -w)
+target_link_options(editz PRIVATE -Wl,-z,max-page-size=16384)
+target_link_libraries(editz m)
